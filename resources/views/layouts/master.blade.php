@@ -22,6 +22,76 @@
 
     <!-- Color Picker Css -->
     <link rel="stylesheet" href="{{ asset('backend/assets/libs/@simonwep/pickr/themes/nano.min.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .app-sidebar{--sidebar-green:#123d2b;--sidebar-gold:#b28a32;--sidebar-cream:#f7f6f0;background:var(--sidebar-cream)!important;border-right:1px solid #e4e5dc!important;color:#30453a;font-family:'DM Sans',Arial,sans-serif}
+        .app-sidebar .main-sidebar-header{background:var(--sidebar-cream)!important;border-bottom:1px solid #e4e5dc!important;padding:0 18px}
+        .app-sidebar .school-sidebar-brand{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;height:78px;text-decoration:none;color:var(--sidebar-gold)!important}
+        .app-sidebar .school-sidebar-brand-copy{display:flex;flex-direction:column;gap:5px;line-height:1.1}
+        .app-sidebar .school-sidebar-brand-copy strong{color:var(--sidebar-green);font-size:11px;letter-spacing:.1em;font-weight:700}
+        .app-sidebar .school-sidebar-brand-copy small{color:#78837b;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+        .app-sidebar .main-menu-container{padding:12px 12px 24px}
+        .app-sidebar .slide__category{padding:16px 12px 7px!important}
+        .app-sidebar .slide__category .category-name{color:#9a7a35!important;font-size:10px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+        .app-sidebar .side-menu__item{min-height:42px;margin:2px 0;padding:10px 12px!important;border-radius:5px;color:#526258!important;transition:background .18s,color .18s}
+        .app-sidebar .side-menu__item .side-menu__label,.app-sidebar .side-menu__item .side-menu__icon,.app-sidebar .side-menu__item .side-menu__angle{color:inherit!important;fill:currentColor}
+        .app-sidebar .side-menu__item:hover{background:#e9eee8!important;color:var(--sidebar-green)!important}
+        .app-sidebar .side-menu__item.active{background:var(--sidebar-green)!important;color:#fff!important;box-shadow:0 4px 12px rgba(18,61,43,.12)}
+        .app-sidebar .slide-menu.child1{background:#f0f1eb!important;border-radius:5px;margin:3px 0 5px}
+        .app-sidebar .slide-menu.child1 .side-menu__item{min-height:36px;padding:8px 12px 8px 40px!important}
+        @media(max-width:767px){.app-sidebar .main-sidebar-header{padding-left:16px}.app-sidebar .school-sidebar-brand{height:70px}}
+
+        /* Shared look for pages opened from the sidebar. */
+        .content{background:#edf0f8}
+        .content .main-content{padding:24px 26px 40px}
+        .content .main-content .box{overflow:hidden;margin-bottom:22px;background:#fff!important;border:1px solid #e2e5ef!important;border-radius:7px!important;box-shadow:0 10px 26px rgba(34,48,83,.09)!important}
+        .content .main-content .box-header{padding:20px 25px 16px!important;background:#fff!important;border-bottom:0!important}
+        .content .main-content .box-title{margin:0;color:#102a50!important;font-size:17px!important;font-weight:700!important;text-transform:uppercase}
+        .content .main-content .box-header p{margin-top:4px;color:#75829a!important;font-size:13px}
+        .content .main-content .box-body{padding:12px 25px 25px!important}
+        .content .main-content .table-responsive{border:1px solid #e3e7f1;overflow-x:auto}
+        .content .main-content table.table{width:100%;margin:0;border-collapse:collapse;background:#fff;color:#112c52}
+        .content .main-content table.table thead th{padding:12px 16px!important;background:#edf0f9!important;border:1px solid #e1e5ef!important;color:#102a50!important;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+        .content .main-content table.table tbody td{padding:15px 16px!important;background:#fff!important;border:1px solid #e3e7f1!important;color:#183354;font-size:14px;font-weight:500;vertical-align:middle}
+        .content .main-content table.table tbody tr:hover td{background:#fafbfe!important}
+        .content .main-content .ti-btn-primary,.content .main-content .ti-btn-primary-full,.content .main-content .ti-btn.\!bg-primary{background:#0866ed!important;border-color:#0866ed!important;color:#fff!important;border-radius:6px}
+        .content .main-content .ti-btn-primary:hover,.content .main-content .ti-btn-primary-full:hover{background:#0757cb!important;border-color:#0757cb!important}
+        .content .main-content .form-label{display:block;margin-bottom:7px;color:#183354;font-size:13px;font-weight:600}
+        .content .main-content .form-control{min-height:40px;border:1px solid #d9deea!important;border-radius:5px!important;background:#fff!important;color:#183354!important;box-shadow:none!important}
+        .content .main-content .form-control:focus{border-color:#4389ed!important;box-shadow:0 0 0 3px rgba(8,102,237,.12)!important}
+        .content .main-content details>summary{cursor:pointer;list-style:none}
+        @media(max-width:767px){.content .main-content{padding:16px 12px 28px}.content .main-content .box-header{padding:18px 16px 12px!important}.content .main-content .box-body{padding:10px 16px 18px!important}.content .main-content table.table thead th,.content .main-content table.table tbody td{padding:12px!important}}
+
+        html.dark .app-sidebar{--sidebar-cream:#111b2a;--sidebar-green:#d5e5dc;--sidebar-gold:#e0bc61;background:#111b2a!important;border-right-color:#29364a!important;color:#d6deea}
+        html.dark .app-sidebar .main-sidebar-header{background:#111b2a!important;border-bottom-color:#29364a!important}
+        html.dark .app-sidebar .school-sidebar-brand-copy strong{color:#e4eee8}
+        html.dark .app-sidebar .school-sidebar-brand-copy small{color:#9caabd}
+        html.dark .app-sidebar .slide__category .category-name{color:#d9b65b!important}
+        html.dark .app-sidebar .side-menu__item{color:#c0cada!important}
+        html.dark .app-sidebar .side-menu__item:hover{background:#1d2b3e!important;color:#fff!important}
+        html.dark .app-sidebar .side-menu__item.active{background:#1c6748!important;color:#fff!important}
+        html.dark .app-sidebar .slide-menu.child1{background:#182538!important}
+
+        html.dark .content{background:#101827}
+        html.dark .content .main-content .box{background:#172233!important;border-color:#2a374b!important;box-shadow:0 10px 26px rgba(0,0,0,.2)!important}
+        html.dark .content .main-content .box-header{background:#172233!important}
+        html.dark .content .main-content .box-title{color:#edf2fa!important}
+        html.dark .content .main-content .box-header p{color:#a4b0c2!important}
+        html.dark .content .main-content table.table{background:#172233;color:#e3eaf4}
+        html.dark .content .main-content table.table thead th{background:#202d42!important;border-color:#344157!important;color:#e7edf7!important}
+        html.dark .content .main-content table.table tbody td{background:#172233!important;border-color:#2a374b!important;color:#d9e2ef!important}
+        html.dark .content .main-content table.table tbody tr:hover td{background:#1c2a3d!important}
+        html.dark .content .main-content .table-responsive{border-color:#2a374b}
+        html.dark .content .main-content .form-label{color:#d9e2ef}
+        html.dark .content .main-content .form-control{background:#111b2a!important;border-color:#3a4960!important;color:#e7edf7!important;color-scheme:dark}
+        html.dark .content .main-content .form-control::placeholder{color:#93a1b5}
+        html.dark .content .main-content .form-control:focus{border-color:#4d93f4!important;box-shadow:0 0 0 3px rgba(77,147,244,.18)!important}
+        html.dark .content .main-content .text-textmuted{color:#a4b0c2!important}
+        html.dark .content .main-content .bg-green-50{background:#123b31!important}
+        html.dark .content .main-content .bg-red-50{background:#44252c!important}
+    </style>
 </head>
 
 <body>
@@ -1082,12 +1152,9 @@
 
         <!-- Start::main-sidebar-header -->
         <div class="main-sidebar-header">
-            <a href="index.html" class="header-logo">
-                <img src="../assets/images/brand-logos/desktop-logo.png" alt="logo" class="desktop-logo">
-                <img src="../assets/images/brand-logos/toggle-logo.png" alt="logo" class="toggle-logo">
-                <img src="../assets/images/brand-logos/desktop-dark.png" alt="logo" class="desktop-dark">
-                <img src="../assets/images/brand-logos/toggle-dark.png" alt="logo" class="toggle-dark">
-                <img src="../assets/images/brand-logos/desktop-white.png" alt="logo" class="desktop-white">
+            <a href="{{ route('dashboard') }}" class="header-logo school-sidebar-brand" aria-label="School Grading System dashboard">
+                <svg viewBox="0 0 48 56" width="38" height="44" fill="none" aria-hidden="true"><path d="M24 2 43 9v15c0 13-8 22-19 29C13 46 5 37 5 24V9l19-7Z" stroke="currentColor" stroke-width="2"/><path d="M14 35V20l10-7 10 7v15M18 35V24h12v11M11 39h26" stroke="currentColor" stroke-width="1.7"/><path d="M24 17v4m-4-2h8" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span class="school-sidebar-brand-copy"><strong>SCHOOL GRADING</strong><small>Student Portal</small></span>
             </a>
         </div>
         <!-- End::main-sidebar-header -->

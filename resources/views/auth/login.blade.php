@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="auth-heading">
+        <h1>Welcome back</h1>
+        <p>Student Portal</p>
+    </div>
+    <div class="auth-card">
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -44,4 +49,5 @@
             </x-primary-button>
         </div>
     </form>
+    </div>
 </x-guest-layout>

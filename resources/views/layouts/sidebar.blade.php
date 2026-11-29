@@ -43,6 +43,7 @@
                         </a>
                     </li>
                     <!-- End::slide -->
+
                     @endif
 
                     @if (auth()->user()->isAdmin() || auth()->user()->isTeacher())
@@ -70,6 +71,7 @@
                         </ul>
                     </li>
                     <!-- End::slide -->
+
                     @else
                     <li class="slide"><a href="{{ route('student.assessments') }}" class="side-menu__item {{ request()->routeIs('student.assessments') ? 'active' : '' }}"><span class="side-menu__label">My Assessments</span></a></li>
                     @endif

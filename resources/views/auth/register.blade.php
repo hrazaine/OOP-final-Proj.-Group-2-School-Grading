@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="auth-heading">
+        <h1>Create account</h1>
+        <p>Student Portal</p>
+    </div>
+    <div class="auth-card">
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -49,4 +54,5 @@
             </x-primary-button>
         </div>
     </form>
+    </div>
 </x-guest-layout>
