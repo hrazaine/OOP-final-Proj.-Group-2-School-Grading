@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudentPortalController;
 use App\Http\Controllers\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,22 +21,6 @@ Route::get('/dashboard', DashboardController::class)
 
 // Authenticated User Routes
 Route::middleware('auth')->group(function () {
-
-    // Quiz and exam records are associated with users from User Management.
-    Route::get('/assessments/{type}', [AssessmentController::class, 'index'])
-        ->where('type', 'quiz|assignment|exam')
-        ->name('assessments.index');
-
-    Route::post('/assessments/{type}', [AssessmentController::class, 'store'])
-        ->where('type', 'quiz|assignment|exam')
-        ->name('assessments.store');
-
-    Route::delete('/assessments/{assessment}', [AssessmentController::class, 'destroy'])
-        ->name('assessments.destroy');
-
-    Route::put('/assessments/{assessment}', [AssessmentController::class, 'update'])
-        ->name('assessments.update');
-
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -46,7 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // User Management Routes
+    // Admin-only user management.
+    Route::middleware('role:admin')->group(function () {
     Route::get('/users', [UserManagementController::class, 'index'])
         ->name('users.index');
 
@@ -68,41 +54,28 @@ Route::middleware('auth')->group(function () {
     Route::delete('/users/{id}', [UserManagementController::class, 'destroy'])
     ->name('users.destroy');
 
-    // Grades
-    Route::get('/grades', [GradeController::class, 'index'])
-    ->name('grades.index');
+    });
 
-    Route::get('/grade-reports', [GradeController::class, 'reports'])
-    ->name('grades.reports');
+    // Admins have global access; teachers are scoped to their own assessments.
+    Route::middleware('role:admin,teacher')->group(function () {
+        Route::get('/assessments/{type}', [AssessmentController::class, 'index'])
+            ->where('type', 'quiz|assignment|exam')->name('assessments.index');
+        Route::post('/assessments/{type}', [AssessmentController::class, 'store'])
+            ->where('type', 'quiz|assignment|exam')->name('assessments.store');
+        Route::put('/assessments/{assessment}', [AssessmentController::class, 'update'])->name('assessments.update');
+        Route::delete('/assessments/{assessment}', [AssessmentController::class, 'destroy'])->name('assessments.destroy');
 
-    Route::post('/grades', [GradeController::class, 'store'])
-    ->name('grades.store');
+        Route::get('/grades', [GradeController::class, 'index'])->name('grades.index');
+        Route::get('/grade-reports', [GradeController::class, 'reports'])->name('grades.reports');
+        Route::post('/grades', [GradeController::class, 'store'])->name('grades.store');
+        Route::put('/grades/{grade}', [GradeController::class, 'update'])->name('grades.update');
+        Route::delete('/grades/{grade}', [GradeController::class, 'destroy'])->name('grades.destroy');
+    });
 
-    Route::put('/grades/{grade}', [GradeController::class, 'update'])
-    ->name('grades.update');
-
-    Route::delete('/grades/{grade}', [GradeController::class, 'destroy'])
-    ->name('grades.destroy');
-
-    // Faculties
-    Route::get('/faculties', [FacultyController::class, 'index'])
-        ->name('faculties.index');
-
-    Route::post('/faculties', [FacultyController::class, 'store'])
-        ->name('faculties.store');
-
-    Route::delete('/faculties/{faculty}', [FacultyController::class, 'destroy'])
-        ->name('faculties.destroy');
-
-    // Courses
-    Route::get('/courses', [CourseController::class, 'index'])
-        ->name('courses.index');
-
-    Route::post('/courses', [CourseController::class, 'store'])
-        ->name('courses.store');
-
-    Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
-        ->name('courses.destroy');
+    Route::middleware('role:student')->group(function () {
+        Route::get('/my-assessments', [StudentPortalController::class, 'assessments'])->name('student.assessments');
+        Route::get('/my-grades', [StudentPortalController::class, 'grades'])->name('student.grades');
+    });
 
 });
 

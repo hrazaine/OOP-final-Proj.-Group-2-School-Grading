@@ -1,116 +1,31 @@
 @extends('layouts.master')
 
-@section('Title')
-School Grading System
-@endsection
+@section('Title', ucfirst($user->role).' Dashboard')
 
 @section('contents')
-<!-- Start::page-header -->
-<div class="md:flex block items-center justify-between mb-6 mt-[2rem] page-header-breadcrumb">
-  <div class="my-auto">
-    <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">Student Grading System</h5>
-    <nav>
-      <ol class="flex items-center whitespace-nowrap min-w-0">
-        <li class="text-[12px]">
-          <a class="flex items-center text-primary hover:text-primary" href="{{ route('dashboard') }}">
-            Dashboard
-            <i class="ti ti-chevrons-right flex-shrink-0 mx-3 overflow-visible text-textmuted rtl:rotate-180"></i>
-          </a>
-        </li>
-        <li class="text-[12px]">
-          <span class="flex items-center text-textmuted">Student Grading System</span>
-        </li>
-      </ol>
-    </nav>
-  </div>
-
-  <div class="flex xl:my-auto right-content align-items-center">
-    <div class="pe-1 xl:mb-0">
-      <button type="button" class="ti-btn ti-btn-info-full text-white ti-btn-icon me-2 btn-b !mb-0">
-        <i class="mdi mdi-filter-variant"></i>
-      </button>
-    </div>
-    <div class="pe-1 xl:mb-0">
-      <button type="button" class="ti-btn ti-btn-danger-full text-white ti-btn-icon me-2 !mb-0">
-        <i class="mdi mdi-star"></i>
-      </button>
-    </div>
-    <div class="pe-1 xl:mb-0">
-      <button type="button" class="ti-btn ti-btn-warning-full text-white ti-btn-icon me-2 !mb-0">
-        <i class="mdi mdi-refresh"></i>
-      </button>
-    </div>
-    <div class="xl:mb-0">
-      <div class="hs-dropdown ti-dropdown">
-        <button class="ti-btn ti-btn-primary-full text-white dropdown-toggle !mb-0" type="button" id="dropdownMenuDate"
-          data-bs-toggle="dropdown" aria-expanded="false">
-          <span id="current-date-text"></span> <i class="bi bi-chevron-down text-[.6rem] font-semibold"></i>
-        </button>
-        <ul class="hs-dropdown-menu ti-dropdown-menu hidden !z-[100]" id="year-dropdown-list" aria-labelledby="dropdownMenuDate">
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="md:flex block items-center justify-between mb-8 mt-[2rem] page-header-breadcrumb">
+  <div><h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">{{ ucfirst($user->role) }}</h5><p class="text-sm text-textmuted">Welcome, {{ $user->name }}!</p></div>
 </div>
-<!-- End::page-header -->
 
-<!-- Start::row -->
 <div class="grid grid-cols-12 gap-x-6">
-  <div class="xxl:col-span-3 md:col-span-3 col-span-12">
-    <div class="box">
-      <div class="box-body">
-        <div class="flex">
-          <div>
-            <p class="font-medium mb-1 text-textmuted">Total Students</p>
-            <h4 class="mb-0 font-medium">{{ number_format($totalStudents) }}</h4>
-          </div>
-          <div class="avatar avatar-lg rounded-md ms-auto">
-            <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-success-gradient">
-              <i class="bi bi-backpack text-[1.2rem] !text-white"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="xxl:col-span-3 md:col-span-3 col-span-12">
-    <div class="box">
-      <div class="box-body">
-        <div class="flex">
-          <div>
-            <p class="font-medium mb-1 text-textmuted">Total Teachers</p>
-            <h4 class="mb-0 font-medium">{{ number_format($totalTeachers) }}</h4>
-          </div>
-          <div class="avatar avatar-lg rounded-md ms-auto">
-            <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-primary-gradient">
-              <i class="bi bi-mortarboard text-[1.2rem] !text-white"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  @foreach ($stats as $stat)
+    <div class="xxl:col-span-3 md:col-span-4 col-span-12"><div class="box"><div class="box-body"><p class="font-medium mb-1 text-textmuted">{{ $stat['label'] }}</p><h4 class="mb-0 font-medium">{{ is_numeric($stat['value']) ? number_format($stat['value']) : $stat['value'] }}</h4></div></div></div>
+  @endforeach
 </div>
-<!-- End::row -->
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const now = new Date();
-    const day = now.getDate();
-    const month = now.toLocaleString('en-US', { month: 'short' });
-    const year = now.getFullYear();
-
-    document.getElementById('current-date-text').textContent = `${day} ${month} ${year}`;
-
-    const yearList = document.getElementById('year-dropdown-list');
-    for (let i = 2; i >= 1; i--) {
-      const pastYear = year - i;
-      const li = document.createElement('li');
-      li.innerHTML = `<a class="ti-dropdown-item" href="javascript:void(0);">${pastYear}</a>`;
-      yearList.appendChild(li);
-    }
-  });
-</script>
+<div class="box mt-6"><div class="box-header"><h2 class="box-title">{{ ucfirst($user->role) }} tools</h2></div><div class="box-body flex flex-wrap gap-3">
+  @if ($user->isAdmin())
+    <a class="ti-btn ti-btn-primary" href="{{ route('users.index') }}">Manage users</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('assessments.index', ['type' => 'quiz']) }}">Manage assessments</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('grades.index') }}">Manage grades</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('grades.reports') }}">Grade summaries</a>
+  @elseif ($user->isTeacher())
+    <a class="ti-btn ti-btn-primary" href="{{ route('assessments.index', ['type' => 'quiz']) }}">Manage assessments</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('grades.index') }}">Enter and edit scores</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('grades.reports') }}">Student performance</a>
+  @else
+    <a class="ti-btn ti-btn-primary" href="{{ route('student.assessments') }}">Assessments</a>
+    <a class="ti-btn ti-btn-primary" href="{{ route('student.grades') }}">Grades</a>
+  @endif
+</div></div>
 @endsection

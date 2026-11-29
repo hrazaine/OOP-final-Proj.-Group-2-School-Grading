@@ -32,10 +32,9 @@
                             <span class="side-menu__label">Index</span><span class="badge bg-success ms-auto text-left menu-badge !text-white">1</span>
                         </a>
                     </li> -->
-                    <!-- Start::slide__category -->
-                    <li class="slide__category"><span class="category-name">General</span></li>
-                    <!-- End::slide__category -->
+                    <li class="slide__category"><span class="category-name">{{ auth()->user()->isStudent() ? 'My School' : 'General' }}</span></li>
 
+                    @if (auth()->user()->isAdmin())
                     <!-- Start::slide -->
                     <li class="slide">
                         <a href="{{ route('users.index') }}" class="side-menu__item {{ request()->routeIs('users.*') ? 'active' : '' }}">
@@ -44,8 +43,9 @@
                         </a>
                     </li>
                     <!-- End::slide -->
+                    @endif
 
-            
+                    @if (auth()->user()->isAdmin() || auth()->user()->isTeacher())
                      <!-- Start::slide -->
                     <li class="slide has-sub">
                         <a href="javascript:void(0);" class="side-menu__item">
@@ -70,8 +70,12 @@
                         </ul>
                     </li>
                     <!-- End::slide -->
+                    @else
+                    <li class="slide"><a href="{{ route('student.assessments') }}" class="side-menu__item {{ request()->routeIs('student.assessments') ? 'active' : '' }}"><span class="side-menu__label">My Assessments</span></a></li>
+                    @endif
 
                     <!-- Start::slide -->
+                    @if (auth()->user()->isAdmin() || auth()->user()->isTeacher())
 
             <!-- Grades Management -->
     <li class="slide">
@@ -93,5 +97,8 @@
             <span class="side-menu__label">Grade Reports</span>
         </a>
     </li>
+                    @else
+    <li class="slide"><a href="{{ route('student.grades') }}" class="side-menu__item {{ request()->routeIs('student.grades') ? 'active' : '' }}"><span class="side-menu__label">My Grades</span></a></li>
+                    @endif
 
                     <!-- End::slide -->
