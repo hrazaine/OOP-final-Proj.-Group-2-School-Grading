@@ -12,7 +12,7 @@
             <div class="box-header">
                 <h2 class="box-title">Add Student Grade</h2>
                 <p class="text-[.75rem] mb-0 text-textmuted">
-                    Select a student and an existing Quiz or Exam.
+                    Select a student and an existing quiz, assignment, or exam.
                 </p>
             </div>
 
@@ -57,10 +57,10 @@
 
                         {{-- Assessment --}}
                         <div class="col-span-12 md:col-span-4">
-                            <label for="assessment_id" class="form-label">Quiz / Exam</label>
+                            <label for="assessment_id" class="form-label">Assessment</label>
 
                             <select id="assessment_id" name="assessment_id" class="form-control" required>
-                                <option value="">Select a Quiz or Exam</option>
+                                <option value="">Select an assessment</option>
 
                                 @foreach ($assessments as $assessment)
                                     <option value="{{ $assessment->id }}"
@@ -106,7 +106,7 @@
 
                     @if ($assessments->isEmpty())
                         <p class="mt-3 mb-0 text-sm text-danger">
-                            No Quiz or Exam records found. Create an assessment first.
+                            No assessments found. Create an assessment first.
                         </p>
                     @endif
 
@@ -166,6 +166,15 @@
                                     </td>
 
                                     <td>
+                                        <details class="mb-2">
+                                            <summary class="ti-btn ti-btn-sm ti-btn-light">Edit score</summary>
+                                            <form method="POST" action="{{ route('grades.update', $grade) }}" class="mt-2 flex gap-2">
+                                                @csrf
+                                                @method('PUT')
+                                                <input name="score" type="number" class="form-control" min="0" max="{{ $grade->assessment?->max_score }}" step="0.01" value="{{ $grade->score }}" required aria-label="Student score">
+                                                <button type="submit" class="ti-btn ti-btn-sm ti-btn-primary">Save</button>
+                                            </form>
+                                        </details>
                                         <form
                                             method="POST"
                                             action="{{ route('grades.destroy', $grade) }}"

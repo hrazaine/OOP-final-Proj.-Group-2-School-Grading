@@ -12,6 +12,7 @@ class Assessment extends Model
         'user_id',
         'type',
         'title',
+        'description',
         'score',
         'max_score',
         'assessment_date',

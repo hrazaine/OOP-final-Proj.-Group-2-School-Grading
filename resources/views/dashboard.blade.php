@@ -62,7 +62,7 @@ School Grading System
         <div class="flex">
           <div>
             <p class="font-medium mb-1 text-textmuted">Total Students</p>
-            <h4 class="mb-0 font-medium">1,234</h4>
+            <h4 class="mb-0 font-medium">{{ number_format($totalStudents) }}</h4>
           </div>
           <div class="avatar avatar-lg rounded-md ms-auto">
             <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-success-gradient">
@@ -80,7 +80,7 @@ School Grading System
         <div class="flex">
           <div>
             <p class="font-medium mb-1 text-textmuted">Total Teachers</p>
-            <h4 class="mb-0 font-medium">120</h4>
+            <h4 class="mb-0 font-medium">{{ number_format($totalTeachers) }}</h4>
           </div>
           <div class="avatar avatar-lg rounded-md ms-auto">
             <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-primary-gradient">
@@ -92,41 +92,6 @@ School Grading System
     </div>
   </div>
 
-  <div class="xxl:col-span-3 md:col-span-3 col-span-12">
-    <div class="box">
-      <div class="box-body">
-        <div class="flex">
-          <div>
-            <p class="font-medium mb-1 text-textmuted">Total Faculties</p>
-            <h4 class="mb-0 font-medium">12</h4>
-          </div>
-          <div class="avatar avatar-lg rounded-md ms-auto">
-            <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-success-gradient">
-              <i class="bi bi-archive text-[1.2rem] !text-white"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="xxl:col-span-3 md:col-span-3 col-span-12">
-    <div class="box">
-      <div class="box-body">
-        <div class="flex">
-          <div>
-            <p class="font-medium mb-1 text-textmuted">Total Courses</p>
-            <h4 class="mb-0 font-medium">12</h4>
-          </div>
-          <div class="avatar avatar-lg rounded-md ms-auto">
-            <div class="avatar !h-[2.5rem] !w-[2.5rem] !mb-0 rounded-md bg-primary-gradient">
-              <i class="bi bi-mortarboard text-[1.2rem] !text-white"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 <!-- End::row -->
 

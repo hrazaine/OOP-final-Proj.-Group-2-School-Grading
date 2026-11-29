@@ -29,6 +29,7 @@ class AssessmentController extends Controller
         $validated = $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
             'score' => ['nullable', 'numeric', 'min:0', 'lte:max_score'],
             'max_score' => ['required', 'numeric', 'gt:0'],
             'assessment_date' => ['nullable', 'date'],
@@ -39,6 +40,30 @@ class AssessmentController extends Controller
         return redirect()
             ->route('assessments.index', ['type' => strtolower($type)])
             ->with('success', $type.' added successfully.');
+    }
+
+    public function update(Request $request, Assessment $assessment): RedirectResponse
+    {
+        $validated = $request->validate([
+            'user_id' => ['required', 'exists:users,id'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'score' => ['nullable', 'numeric', 'min:0', 'lte:max_score'],
+            'max_score' => ['required', 'numeric', 'gt:0'],
+            'assessment_date' => ['nullable', 'date'],
+        ]);
+
+        if ($assessment->grades()->where('score', '>', $validated['max_score'])->exists()) {
+            return back()->withErrors([
+                'max_score' => 'The maximum points cannot be lower than a score already recorded.',
+            ])->withInput();
+        }
+
+        $assessment->update($validated);
+
+        return redirect()
+            ->route('assessments.index', ['type' => strtolower($assessment->type)])
+            ->with('success', $assessment->type.' updated successfully.');
     }
 
     public function destroy(Assessment $assessment): RedirectResponse

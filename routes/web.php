@@ -1,9 +1,12 @@
 
 <?php
 
+use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,24 +14,27 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', DashboardController::class)
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 // Authenticated User Routes
 Route::middleware('auth')->group(function () {
 
     // Quiz and exam records are associated with users from User Management.
     Route::get('/assessments/{type}', [AssessmentController::class, 'index'])
-        ->where('type', 'quiz|exam')
+        ->where('type', 'quiz|assignment|exam')
         ->name('assessments.index');
 
     Route::post('/assessments/{type}', [AssessmentController::class, 'store'])
-        ->where('type', 'quiz|exam')
+        ->where('type', 'quiz|assignment|exam')
         ->name('assessments.store');
 
     Route::delete('/assessments/{assessment}', [AssessmentController::class, 'destroy'])
         ->name('assessments.destroy');
+
+    Route::put('/assessments/{assessment}', [AssessmentController::class, 'update'])
+        ->name('assessments.update');
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -66,11 +72,37 @@ Route::middleware('auth')->group(function () {
     Route::get('/grades', [GradeController::class, 'index'])
     ->name('grades.index');
 
+    Route::get('/grade-reports', [GradeController::class, 'reports'])
+    ->name('grades.reports');
+
     Route::post('/grades', [GradeController::class, 'store'])
     ->name('grades.store');
 
+    Route::put('/grades/{grade}', [GradeController::class, 'update'])
+    ->name('grades.update');
+
     Route::delete('/grades/{grade}', [GradeController::class, 'destroy'])
     ->name('grades.destroy');
+
+    // Faculties
+    Route::get('/faculties', [FacultyController::class, 'index'])
+        ->name('faculties.index');
+
+    Route::post('/faculties', [FacultyController::class, 'store'])
+        ->name('faculties.store');
+
+    Route::delete('/faculties/{faculty}', [FacultyController::class, 'destroy'])
+        ->name('faculties.destroy');
+
+    // Courses
+    Route::get('/courses', [CourseController::class, 'index'])
+        ->name('courses.index');
+
+    Route::post('/courses', [CourseController::class, 'store'])
+        ->name('courses.store');
+
+    Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
+        ->name('courses.destroy');
 
 });
 

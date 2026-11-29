@@ -489,8 +489,13 @@
                         class="bx bx-envelope text-[1.125rem] me-2 opacity-[0.7]"></i>Messages</a></li>
                   <li><a class="dropdown-item text-defaulttextcolor flex  border-block-end" href="profile.html"><i
                         class="bx bx-slider-alt text-[1.125rem] me-2 opacity-[0.7]"></i>Account Settings</a></li>
-                  <li><a class="dropdown-item text-defaulttextcolor !rounded-bl-md !rounded-br-md flex "
-                      href="sign-in-basic.html"><i class="bx bx-log-out text-[1.125rem] me-2 opacity-[0.7]"></i>Sign Out</a>
+                  <li>
+                    <form method="POST" action="{{ route('logout') }}">
+                      @csrf
+                      <button type="submit" class="dropdown-item text-defaulttextcolor !rounded-bl-md !rounded-br-md flex w-full">
+                        <i class="bx bx-log-out text-[1.125rem] me-2 opacity-[0.7]"></i>Log Out
+                      </button>
+                    </form>
                   </li>
                 </ul>
               </div>
