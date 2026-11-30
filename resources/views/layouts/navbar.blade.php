@@ -58,21 +58,20 @@
             <div class="header-element  header-country hs-dropdown ti-dropdown" data-hs-dropdown-placement="bottom-right">
 
               <a href="javascript:void(0);" class="header-link dropdown-toggle" data-bs-auto-close="outside"
-                data-bs-toggle="dropdown">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="flag-icon1">
-                  <circle cx="256" cy="256" r="256" fill="#f0f0f0"></circle>
-                  <g fill="#0052b4">
-                    <path
-                      d="M52.92 100.142c-20.109 26.163-35.272 56.318-44.101 89.077h133.178L52.92 100.142zM503.181 189.219c-8.829-32.758-23.993-62.913-44.101-89.076l-89.075 89.076h133.176zM8.819 322.784c8.83 32.758 23.993 62.913 44.101 89.075l89.074-89.075H8.819zM411.858 52.921c-26.163-20.109-56.317-35.272-89.076-44.102v133.177l89.076-89.075zM100.142 459.079c26.163 20.109 56.318 35.272 89.076 44.102V370.005l-89.076 89.074zM189.217 8.819c-32.758 8.83-62.913 23.993-89.075 44.101l89.075 89.075V8.819zM322.783 503.181c32.758-8.83 62.913-23.993 89.075-44.101l-89.075-89.075v133.176zM370.005 322.784l89.075 89.076c20.108-26.162 35.272-56.318 44.101-89.076H370.005z">
-                    </path>
-                  </g>
-                  <g fill="#d80027">
-                    <path
-                      d="M509.833 222.609H289.392V2.167A258.556 258.556 0 00256 0c-11.319 0-22.461.744-33.391 2.167v220.441H2.167A258.556 258.556 0 000 256c0 11.319.744 22.461 2.167 33.391h220.441v220.442a258.35 258.35 0 0066.783 0V289.392h220.442A258.533 258.533 0 00512 256c0-11.317-.744-22.461-2.167-33.391z">
-                    </path>
-                    <path
-                      d="M322.783 322.784L437.019 437.02a256.636 256.636 0 0015.048-16.435l-97.802-97.802h-31.482v.001zM189.217 322.784h-.002L74.98 437.019a256.636 256.636 0 0016.435 15.048l97.802-97.804v-31.479zM189.217 189.219v-.002L74.981 74.98a256.636 256.636 0 00-15.048 16.435l97.803 97.803h31.481zM322.783 189.219L437.02 74.981a256.328 256.328 0 00-16.435-15.047l-97.802 97.803v31.482z">
-                    </path>
+                data-bs-toggle="dropdown" aria-label="Country: Philippines" title="Philippines">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="flag-icon1" role="img" aria-label="Philippines flag">
+                  <defs><clipPath id="philippines-flag-circle"><circle cx="256" cy="256" r="256"/></clipPath></defs>
+                  <g clip-path="url(#philippines-flag-circle)">
+                    <path fill="#0038a8" d="M0 0h512v256H0z"/>
+                    <path fill="#ce1126" d="M0 256h512v256H0z"/>
+                    <path fill="#fff" d="M0 0 330 256 0 512z"/>
+                    <g fill="#fcd116">
+                      <path d="m112 168 10 28 30 1-24 18 9 29-25-17-25 17 9-29-24-18 30-1z"/>
+                      <path d="m112 284 10 28 30 1-24 18 9 29-25-17-25 17 9-29-24-18 30-1z"/>
+                      <path d="m280 226 10 28 30 1-24 18 9 29-25-17-25 17 9-29-24-18 30-1z"/>
+                      <path d="m146 226 5 17-5-3-5 3zm0 60 5-17-5 3-5-3zm-30-30 17-5-3 5 3 5zm60 0-17-5 3 5-3 5zm-51-21 15 9-6 1zm42 42-15-9 6-1zm0-42-15 9 6 1zm-42 42 15-9-6-1z"/>
+                      <circle cx="146" cy="256" r="9"/>
+                    </g>
                   </g>
                 </svg>
               </a>
@@ -175,7 +174,33 @@
             </div>
             <!-- End light and dark theme -->
 
-            <!-- Header Massage item -->
+            <!-- Header task messages -->
+            <div class="header-element py-[1rem] px-[0.65rem] notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!flex" data-hs-dropdown-placement="bottom-right">
+              <button id="dropdown-cart" type="button" class="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0 !rounded-full !shadow-none align-middle text-xs" aria-label="Task messages, {{ $headerTaskCount }} assignments">
+                <svg xmlns="http://www.w3.org/2000/svg" class="header-link-icon" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor" aria-hidden="true"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                @if ($headerTaskCount > 0)<span class="absolute -top-1 -right-2 min-w-5 h-5 px-1 rounded-full bg-danger text-white text-[10px] flex items-center justify-center">{{ $headerTaskCount }}</span>@endif
+              </button>
+              <div class="main-header-dropdown !-mt-2 !p-0 hs-dropdown-menu ti-dropdown-menu bg-white !w-[20rem] !border-0 border-defaultborder hidden !m-0" aria-labelledby="dropdown-cart">
+                <div class="menu-header-content bg-primary text-white px-4 py-3">
+                  <h6 class="mb-1 text-[.9375rem] font-semibold text-white">Task messages</h6>
+                  <p class="mb-0 text-[.75rem] text-white opacity-[0.75]">{{ $headerTaskCount }} {{ \Illuminate\Support\Str::plural('assignment', $headerTaskCount) }} available</p>
+                </div>
+                <ul class="list-none mb-0" id="header-cart-items-scroll">
+                  @forelse ($headerTasks as $task)
+                    <li class="dropdown-item">
+                      <a class="flex items-start gap-3 py-2" href="{{ auth()->user()->isStudent() ? route('student.assessments') : route('assessments.index', ['type' => 'assignment']) }}">
+                        <span class="avatar avatar-md avatar-rounded flex-shrink-0 bg-primary text-white flex items-center justify-center"><i class="la la-file-alt text-[1.25rem]" aria-hidden="true"></i></span>
+                        <span class="min-w-0"><strong class="block text-[.85rem] font-semibold text-defaulttextcolor">{{ $task->title }}</strong><span class="block text-[.75rem] desc">{{ $task->user?->name ?? 'Teacher' }} uploaded an assignment</span><span class="block text-[11px] mt-1">{{ $task->created_at?->diffForHumans() }}</span></span>
+                      </a>
+                    </li>
+                  @empty
+                    <li class="dropdown-item py-4 text-center text-sm text-textmuted">No assignments have been uploaded yet.</li>
+                  @endforelse
+                </ul>
+                <div class="text-center dropdown-footer"><a href="{{ auth()->user()->isStudent() ? route('student.assessments') : route('assessments.index', ['type' => 'assignment']) }}" class="text-primary text-[.8125rem]">VIEW ASSIGNMENTS</a></div>
+              </div>
+            </div>
+            {{-- Legacy template messages replaced by live assignment messages.
             <div
               class="header-element py-[1rem] px-[0.65rem] notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!flex"
               data-hs-dropdown-placement="bottom-right">
@@ -293,8 +318,35 @@
               </div>
             </div>
             <!--End Header Massage item  -->
+            --}}
 
-            <!--Header Notifictaion -->
+            <!-- Live assignment notifications -->
+            <div class="header-element py-[1rem] px-[0.65rem] notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!flex" data-hs-dropdown-placement="bottom-right">
+              <button id="dropdown-notification" type="button" class="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0 !rounded-full !shadow-none align-middle text-xs" aria-label="Assignment notifications, {{ $headerTaskCount }} assignments">
+                <svg xmlns="http://www.w3.org/2000/svg" class="header-link-icon" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor" aria-hidden="true"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                @if ($headerTaskCount > 0)<span class="absolute -top-1 -right-2 min-w-5 h-5 px-1 rounded-full bg-danger text-white text-[10px] flex items-center justify-center">{{ $headerTaskCount }}</span>@endif
+              </button>
+              <div class="main-header-dropdown !-mt-2 !p-0 hs-dropdown-menu ti-dropdown-menu bg-white !w-[20rem] !border-0 border-defaultborder hidden !m-0" aria-labelledby="dropdown-notification">
+                <div class="menu-header-content bg-primary text-white px-4 py-3">
+                  <h6 class="mb-1 text-[.9375rem] font-semibold text-white">Task notifications</h6>
+                  <p class="mb-0 text-[.75rem] text-white opacity-[0.75]">{{ $headerTaskCount }} {{ \Illuminate\Support\Str::plural('assignment', $headerTaskCount) }} posted</p>
+                </div>
+                <ul class="list-none mb-0" id="header-notification-scroll">
+                  @forelse ($headerTasks as $task)
+                    <li class="dropdown-item px-3">
+                      <a class="flex items-center gap-3 py-2" href="{{ auth()->user()->isStudent() ? route('student.assessments') : route('assessments.index', ['type' => 'assignment']) }}">
+                        <span class="avatar avatar-md avatar-rounded flex-shrink-0 bg-success text-white flex items-center justify-center"><i class="la la-file-alt text-[1.25rem]" aria-hidden="true"></i></span>
+                        <span class="min-w-0"><strong class="block notification-label text-defaulttextcolor mb-1">New task uploaded: {{ $task->title }}</strong><span class="block notification-subtext">{{ $task->user?->name ?? 'Teacher' }} · {{ $task->created_at?->diffForHumans() }}</span>@if ($task->assessment_date)<span class="block notification-subtext">Due {{ $task->assessment_date->format('M j, Y') }}</span>@endif</span>
+                      </a>
+                    </li>
+                  @empty
+                    <li class="dropdown-item px-3 py-4 text-center text-sm text-textmuted">No task uploads yet.</li>
+                  @endforelse
+                </ul>
+                <div class="text-center dropdown-footer"><a href="{{ auth()->user()->isStudent() ? route('student.assessments') : route('assessments.index', ['type' => 'assignment']) }}" class="text-primary fs-13">VIEW ASSIGNMENTS</a></div>
+              </div>
+            </div>
+            {{-- Legacy template notifications replaced by live assignment updates.
             <div
               class="header-element py-[1rem] px-[0.65rem] notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!flex"
               data-hs-dropdown-placement="bottom-right">
@@ -428,6 +480,7 @@
               </div>
             </div>
             <!--End Header Notifictaion -->
+            --}}
 
             <!-- Fullscreen -->
             <div class="header-element header-fullscreen py-[1rem] md:px-[0.65rem] px-2">
@@ -474,8 +527,8 @@
                   <li>
                     <div class="main-header-profile bg-primary menu-header-content text-white">
                       <div class="my-auto">
-                        <h6 class="mb-0 leading-none text-white">Petey Cruiser</h6><span
-                          class="text-[.6875rem] opacity-[0.7] leading-none">Premium Member</span>
+                        <h6 class="mb-0 leading-none text-white">{{ auth()->user()->name }}</h6><span
+                          class="text-[.6875rem] opacity-[0.7] leading-none">{{ ucfirst(auth()->user()->role) }}</span>
                       </div>
                     </div>
                   </li>

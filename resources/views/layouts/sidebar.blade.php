@@ -32,7 +32,7 @@
                             <span class="side-menu__label">Index</span><span class="badge bg-success ms-auto text-left menu-badge !text-white">1</span>
                         </a>
                     </li> -->
-                    <li class="slide__category"><span class="category-name">{{ auth()->user()->isStudent() ? 'My School' : 'General' }}</span></li>
+                    <li class="slide__category"><span class="category-name">{{ auth()->user()->isStudent() ? 'Tasks and Grades' : 'General' }}</span></li>
 
                     @if (auth()->user()->isAdmin())
                     <!-- Start::slide -->
@@ -73,7 +73,7 @@
                     <!-- End::slide -->
 
                     @else
-                    <li class="slide"><a href="{{ route('student.assessments') }}" class="side-menu__item {{ request()->routeIs('student.assessments') ? 'active' : '' }}"><span class="side-menu__label">My Assessments</span></a></li>
+                    <li class="slide"><a href="{{ route('student.assessments') }}" class="side-menu__item {{ request()->routeIs('student.assessments') ? 'active' : '' }}"><span class="side-menu__label">Assessments</span></a></li>
                     @endif
 
                     <!-- Start::slide -->
@@ -100,7 +100,7 @@
         </a>
     </li>
                     @else
-    <li class="slide"><a href="{{ route('student.grades') }}" class="side-menu__item {{ request()->routeIs('student.grades') ? 'active' : '' }}"><span class="side-menu__label">My Grades</span></a></li>
+    <li class="slide"><a href="{{ route('student.grades') }}" class="side-menu__item {{ request()->routeIs('student.grades') ? 'active' : '' }}"><span class="side-menu__label">Grades</span></a></li>
                     @endif
 
                     <!-- End::slide -->
