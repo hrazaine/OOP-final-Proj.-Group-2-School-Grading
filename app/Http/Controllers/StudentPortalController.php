@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Grade;
 use App\Models\User;
+use App\Services\GradeCalculator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -21,23 +22,19 @@ class StudentPortalController extends Controller
         return view('student.assessments', compact('assessments'));
     }
 
-    public function grades(): View
+    public function grades(GradeCalculator $calculator): View
     {
         $user = $this->currentUser();
         $grades = Grade::with('assessment')
             ->where('user_id', $user->id)
             ->latest()
             ->get();
-        $scoredGrades = $grades->filter(
-            fn (Grade $grade): bool => $grade->score !== null
-                && $grade->assessment !== null
-                && (float) $grade->assessment->max_score > 0
-        );
-        $average = $scoredGrades->isEmpty() ? null : $scoredGrades->avg(
-            fn (Grade $grade): float => ((float) $grade->score / (float) $grade->assessment->max_score) * 100
+        $average = $calculator->average($grades);
+        $gradePercentages = $grades->mapWithKeys(
+            fn (Grade $grade): array => [$grade->id => $calculator->percentage($grade)]
         );
 
-        return view('student.grades', compact('grades', 'average'));
+        return view('student.grades', compact('grades', 'average', 'gradePercentages'));
     }
 
     private function currentUser(): User

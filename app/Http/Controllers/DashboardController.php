@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Assessment;
 use App\Models\Grade;
 use App\Models\User;
+use App\Services\GradeCalculator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -14,7 +15,7 @@ class DashboardController extends Controller
     /**
      * Display the dashboard with live counts from the database.
      */
-    public function __invoke(): View
+    public function __invoke(GradeCalculator $calculator): View
     {
         $user = Auth::user();
         if (! $user instanceof User) {
@@ -38,8 +39,7 @@ class DashboardController extends Controller
             ];
         } elseif ($user->isStudent()) {
             $grades = $user->grades()->with('assessment')->whereNotNull('score')->get();
-            $average = $grades->filter(fn (Grade $grade) => $grade->assessment && $grade->assessment->max_score > 0)
-                ->avg(fn (Grade $grade) => ($grade->score / $grade->assessment->max_score) * 100);
+            $average = $calculator->average($grades);
             $stats = [
                 ['label' => 'Assigned assessments', 'value' => $user->assignedAssessments()->count()],
                 ['label' => 'Grades received', 'value' => $grades->count()],

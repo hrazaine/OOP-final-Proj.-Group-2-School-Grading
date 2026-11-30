@@ -13,6 +13,14 @@ class Grade extends Model
         'score',
     ];
 
+    public static function scoreFitsAssessment(int|float|string $score, Assessment $assessment): bool
+    {
+        $score = (float) $score;
+        $maximumScore = (float) $assessment->max_score;
+
+        return $score >= 0 && $maximumScore > 0 && $score <= $maximumScore;
+    }
+
     public function assessment(): BelongsTo
     {
         return $this->belongsTo(Assessment::class);
