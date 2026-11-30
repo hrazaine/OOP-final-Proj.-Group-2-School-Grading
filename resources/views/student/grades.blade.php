@@ -5,8 +5,9 @@
 @section('contents')
 <div class="grid grid-cols-12 gap-6 mt-6"><div class="col-span-12">
     <div class="box"><div class="box-header"><h2 class="box-title">My grade summary</h2><p class="text-sm text-textmuted mb-0">Average uses your graded assessment percentages. Passing begins at 75%.</p></div><div class="box-body">
-        @php($earned = $grades->whereNotNull('score')->sum('score'))
-        @php($possible = $grades->filter(fn ($grade) => $grade->score !== null && $grade->assessment)->sum(fn ($grade) => $grade->assessment->max_score))
+        @php($scoredGrades = $grades->filter(fn ($grade) => $grade->score !== null && $grade->assessment && (float) $grade->assessment->max_score > 0))
+        @php($earned = $scoredGrades->sum('score'))
+        @php($possible = $scoredGrades->sum(fn ($grade) => $grade->assessment->max_score))
         <p><strong>Total points:</strong> {{ number_format($earned, 2) }} / {{ number_format($possible, 2) }}</p>
         <p><strong>Final average:</strong> {{ $average === null ? 'No grades yet' : number_format($average, 2).'%' }}</p>
         <p><strong>Status:</strong> {{ $average === null ? 'No grades' : ($average >= 75 ? 'Passing' : 'Failing') }}</p>
