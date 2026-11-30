@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('Title', 'My Grades')
+@section('Title', 'Grades')
 
 @section('contents')
 <div class="grid grid-cols-12 gap-6 mt-6"><div class="col-span-12">
