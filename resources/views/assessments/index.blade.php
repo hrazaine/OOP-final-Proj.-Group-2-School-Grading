@@ -3,6 +3,13 @@
 @section('Title', $type.' Management')
 
 @section('contents')
+<style>
+    .assessment-student-picker{max-height:132px;overflow-y:auto;border:1px solid #d9deea;border-radius:5px;background:#fff;padding:6px 9px}
+    .assessment-student-option{display:flex;align-items:center;gap:9px;padding:6px 2px;color:#183354;font-size:13px;cursor:pointer}
+    .assessment-student-option input{width:16px;height:16px;flex:0 0 auto;accent-color:#0866ed}
+    html.dark .assessment-student-picker{background:#111b2a;border-color:#3a4960}
+    html.dark .assessment-student-option{color:#d9e2ef}
+</style>
 <div class="grid grid-cols-12 gap-6 mt-6"><div class="col-span-12">
     <div class="box"><div class="box-header"><h2 class="box-title">Create {{ $type }}</h2><p class="text-sm text-textmuted">Set the assessment name, description, and total points.</p></div>
         <div class="box-body">
@@ -12,7 +19,18 @@
                 <div class="grid grid-cols-12 gap-4 items-end">
                     <div class="col-span-12 md:col-span-3"><label for="title" class="form-label">{{ $type }} name</label><input id="title" name="title" class="form-control" value="{{ old('title') }}" maxlength="255" required></div>
                     <div class="col-span-12 md:col-span-3"><label for="description" class="form-label">Description</label><textarea id="description" name="description" class="form-control" rows="1" maxlength="5000">{{ old('description') }}</textarea></div>
-                    <div class="col-span-12 md:col-span-3"><label for="student_ids" class="form-label">Assign to students</label><select id="student_ids" name="student_ids[]" class="form-control" multiple size="2">@foreach ($students as $student)<option value="{{ $student->id }}" @selected(collect(old('student_ids', []))->contains($student->id))>{{ $student->name }}</option>@endforeach</select></div>
+                    <div class="col-span-12 md:col-span-3">
+                        <span class="form-label">Assign to students <span class="font-normal text-textmuted">(select all that apply)</span></span>
+                        <div class="assessment-student-picker" role="group" aria-label="Students to assign this assessment to">
+                            @foreach ($students as $student)
+                                <label class="assessment-student-option" for="create-student-{{ $student->id }}">
+                                    <input id="create-student-{{ $student->id }}" type="checkbox" name="student_ids[]" value="{{ $student->id }}" @checked(collect(old('student_ids', []))->contains($student->id))>
+                                    <span>{{ $student->name }}</span>
+                                </label>
+                            @endforeach
+                            @if ($students->isEmpty())<span class="text-sm text-textmuted">No students available.</span>@endif
+                        </div>
+                    </div>
                     <div class="col-span-6 md:col-span-1"><label for="max_score" class="form-label">Points</label><input id="max_score" name="max_score" type="number" class="form-control" value="{{ old('max_score', 100) }}" min="0.01" step="0.01" required></div>
                     <div class="col-span-6 md:col-span-1"><label for="assessment_date" class="form-label">Date</label><input id="assessment_date" name="assessment_date" type="date" class="form-control" value="{{ old('assessment_date') }}"></div>
                     <div class="col-span-12 md:col-span-1"><button type="submit" class="ti-btn !text-white !bg-primary w-full">Add</button></div>
@@ -30,8 +48,18 @@
                             <input name="title" class="form-control" value="{{ $assessment->title }}" required maxlength="255" aria-label="Assessment name">
                             <textarea name="description" class="form-control" rows="2" maxlength="5000" aria-label="Description">{{ $assessment->description }}</textarea>
                             <input name="max_score" type="number" class="form-control" min="0.01" step="0.01" value="{{ $assessment->max_score }}" required aria-label="Maximum points">
-                            <label class="form-label">Assigned students</label>
-                            <select name="student_ids[]" class="form-control" multiple size="4">@foreach ($students as $student)<option value="{{ $student->id }}" @selected($assessment->students->contains('id', $student->id))>{{ $student->name }}</option>@endforeach</select>
+                            <fieldset>
+                                <legend class="form-label">Assigned students <span class="font-normal text-textmuted">(select all that apply)</span></legend>
+                                <div class="assessment-student-picker" role="group" aria-label="Students assigned to {{ $assessment->title }}">
+                                    @foreach ($students as $student)
+                                        <label class="assessment-student-option" for="edit-student-{{ $assessment->id }}-{{ $student->id }}">
+                                            <input id="edit-student-{{ $assessment->id }}-{{ $student->id }}" type="checkbox" name="student_ids[]" value="{{ $student->id }}" @checked($assessment->students->contains('id', $student->id))>
+                                            <span>{{ $student->name }}</span>
+                                        </label>
+                                    @endforeach
+                                    @if ($students->isEmpty())<span class="text-sm text-textmuted">No students available.</span>@endif
+                                </div>
+                            </fieldset>
                             <input name="assessment_date" type="date" class="form-control" value="{{ $assessment->assessment_date?->format('Y-m-d') }}" aria-label="Date">
                             <button class="ti-btn ti-btn-sm ti-btn-primary" type="submit">Save changes</button>
                         </form>
