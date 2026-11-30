@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Assessment;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
@@ -25,19 +26,14 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts.navbar', function ($view): void {
             $user = Auth::user();
 
-            if (! $user) {
+            if (! $user instanceof User || ! $user->isStudent()) {
                 $view->with(['headerTasks' => collect(), 'headerTaskCount' => 0]);
 
                 return;
             }
 
-            $tasks = Assessment::query()->where('type', 'Assignment');
-
-            if ($user->isStudent()) {
-                $tasks->whereHas('students', fn ($query) => $query->whereKey($user->id));
-            } elseif ($user->isTeacher()) {
-                $tasks->where('user_id', $user->id);
-            }
+            $tasks = Assessment::query()
+                ->whereHas('students', fn ($query) => $query->where('users.id', $user->id));
 
             $headerTaskCount = (clone $tasks)->count();
             $headerTasks = $tasks
