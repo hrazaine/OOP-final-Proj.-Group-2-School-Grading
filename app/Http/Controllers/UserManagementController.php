@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserManagementController extends Controller
@@ -99,7 +100,7 @@ class UserManagementController extends Controller
     {
         $user = User::findOrFail($id);
 
-        if ($user->is(auth()->user())) {
+        if ((int) Auth::id() === (int) $user->getKey()) {
             return redirect()
                 ->route('users.index')
                 ->with('error', 'You cannot delete the account you are currently using.');
